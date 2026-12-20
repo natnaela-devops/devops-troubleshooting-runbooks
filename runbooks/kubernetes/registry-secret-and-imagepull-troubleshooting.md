@@ -84,6 +84,16 @@ In one rollout a gateway ran on one worker while another reported ImagePullBackO
 
 [RKE2 image import](https://docs.rke2.io/add-ons/import-images)
 
+### Verify an offline rollout when the pull policy is Never
+
+The batch restart records included replacement pods with the expected image IDs and ready Service endpoints. Use these per-workload checks when the deployment depends on a node-local cache.
+
+1. Record the current Deployment revision, image reference, actual running image ID, ready replicas and Service endpoint count. Preserve the previous image in each eligible node's cache for rollback.
+2. For each eligible worker, verify the exact repository reference and platform in the container runtime. Compare like digest types: a multi-platform index, platform manifest and image configuration can have different digests for the same release. Check init containers and sidecars as well.
+3. Check node selectors, taints, available surge capacity, update strategy and replica count. With `Never`, any eligible node missing the image can strand a replacement in `ErrImageNeverPull`. A successful admission dry run only validates the submitted object.
+4. Roll one workload at a time through the managed deployment path. Inspect the new pod UID, node, image ID, Ready condition and matching ready EndpointSlice entry. Complete a read-only application check before proceeding to the next workload.
+5. Stop the batch on the first missing image, stalled rollout or failed service check. Preserve ready replicas and use the prior revision only after verifying that its configuration and images remain available.
+
 ## 6. Roll out the corrected image/secret
 
 ```bash
