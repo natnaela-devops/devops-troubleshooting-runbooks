@@ -33,6 +33,7 @@ This case study summarizes hands-on platform work across RKE2/Rancher, Longhorn,
 
 ## Kubernetes / RKE2
 
+- [Rancher users can sign in but cannot see an ingress workload](runbooks/kubernetes/rancher-project-access-and-audit.md)
 - [Flink CPU requests and RKE2 worker drain readiness](runbooks/kubernetes/flink-cpu-and-worker-drain-readiness.md)
 - [CrashLoopBackOff caused by a missing log file or directory](runbooks/kubernetes/crashloopbackoff-missing-log-file.md)
 - [CrashLoopBackOff from ConfigMap and Secret environment mismatches](runbooks/kubernetes/configmap-secret-env-mismatch-crashloopbackoff.md)
@@ -50,6 +51,9 @@ This case study summarizes hands-on platform work across RKE2/Rancher, Longhorn,
 
 ## Observability
 
+- [Move monitoring UIs to HTTPS and retire old Service exposure](runbooks/observability/monitoring-route-and-service-retirement.md)
+- [Collector runs but Prometheus shows stale application metrics](runbooks/observability/collector-remote-write-freshness.md)
+- [Fluent Bit attaches an obsolete environment label to new logs](runbooks/observability/fluent-bit-stale-enrichment.md)
 - [Trace an SMS alert from rule to handset](runbooks/observability/sms-alert-delivery.md)
 - [Java service missing from trace search](runbooks/observability/java-service-missing-traces.md)
 - [Verify an OpenSearch snapshot by restoring a searchable index](runbooks/observability/opensearch-snapshot-restore-drill.md)
@@ -72,6 +76,7 @@ This case study summarizes hands-on platform work across RKE2/Rancher, Longhorn,
 
 ## Identity / Keycloak
 
+- [A realm change breaks browser login behind Traefik](runbooks/keycloak/browser-realm-and-issuer-routing.md)
 - [Keycloak migration passes import but login still needs verification](runbooks/keycloak/realm-migration-login-acceptance.md)
 - [Keycloak startup failure caused by installation-directory ownership](runbooks/keycloak/keycloak-data-directory-permission-startup.md)
 - [Keycloak behind Nginx: redirect loops, wrong scheme, and proxy-header failures](runbooks/keycloak/keycloak-nginx-reverse-proxy-redirect-loop.md)
@@ -87,6 +92,7 @@ This case study summarizes hands-on platform work across RKE2/Rancher, Longhorn,
 
 ## Databases
 
+- [Verify which PostgreSQL primary a Kubernetes Service reaches](runbooks/database/postgres-primary-service-wiring.md)
 - [PostgreSQL restore stops on an unsupported session setting](runbooks/database/restore-newer-pg-dump-older-target.md)
 - [pgBackRest backup authentication and WAL archiving](runbooks/database/pgbackrest-auth-and-wal.md)
 - [RCA: PostgreSQL logical decoding disabled breaks Flink CDC rule broadcasting](runbooks/database/postgresql-flink-cdc-wal-level-rca.md)
@@ -103,11 +109,19 @@ This case study summarizes hands-on platform work across RKE2/Rancher, Longhorn,
 - [Patch a static frontend inside an existing container image](runbooks/docker/patch-static-frontend-inside-image.md)
 - [Harbor push HTTP 500 when object-storage endpoint is wrong](runbooks/docker/harbor-push-http500-object-storage-endpoint.md)
 
+## NGINX, Keepalived and Traefik
+
+- [DMZ VIP disappears while NGINX still serves locally](runbooks/networking/keepalived-vip-retired-health-dependency.md)
+- [NGINX stream forwarding to a loopback TLS listener](runbooks/networking/nginx-stream-loopback-tls.md)
+- [Retire an obsolete NGINX listener without taking down a shared route](runbooks/networking/nginx-retiring-legacy-listeners.md)
+- [Stage Traefik websecure routes with source restrictions](runbooks/networking/traefik-stage-websecure.md)
+- [Traefik dashboard credential rotation and per-worker verification](runbooks/networking/traefik-dashboard-auth-rotation.md)
+- [Trace a failing HTTPS route through a DMZ proxy and Traefik](runbooks/networking/traefik-dmz-https-cutover.md)
+
 ## Networking / VPN
 
 - [Grafana opens directly but fails inside an application iframe](runbooks/networking/grafana-iframe-csp.md)
 - [SeaweedFS upload succeeds but the browser cannot render the image](runbooks/networking/seaweedfs-browser-image-path.md)
-- [Trace a failing HTTPS route through a DMZ proxy and Traefik](runbooks/networking/traefik-dmz-https-cutover.md)
 - [FortiVPN certificate, routing, and DNS troubleshooting](runbooks/networking/fortivpn-certificate-and-dns-troubleshooting.md)
 - [Repeated SMPP bind timeout: network reachability vs application retry](runbooks/networking/smpp-bind-timeout-network-triage.md)
 - [Nginx 502/504 upstream failures and SELinux connection denials](runbooks/networking/nginx-502-504-selinux-upstream-triage.md)
