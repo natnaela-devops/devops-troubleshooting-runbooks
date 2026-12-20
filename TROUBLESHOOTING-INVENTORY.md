@@ -4,6 +4,22 @@ This file tracks troubleshooting patterns that were actually encountered or inve
 
 Sensitive organization names, internal addresses, credentials, certificate material, and environment-specific identifiers are excluded.
 
+## Ingress and related platform work
+
+| Case | Evidence and scope |
+| --- | --- |
+| [DMZ VIP disappears while NGINX still serves locally](runbooks/networking/keepalived-vip-retired-health-dependency.md) | Tracked probe referenced a retired identity proxy; recovery procedure verifies VIP ownership and application routes. |
+| [NGINX stream forwarding to a loopback TLS listener](runbooks/networking/nginx-stream-loopback-tls.md) | Direct HTTPS and loopback PROXY-protocol configurations documented separately. |
+| [Retire an obsolete NGINX listener without taking down a shared route](runbooks/networking/nginx-retiring-legacy-listeners.md) | Dependency assessment and scoped retirement procedures. |
+| [Stage Traefik websecure routes with source restrictions](runbooks/networking/traefik-stage-websecure.md) | Staged allowed-source and denied-source checks; production upstream switch is separate. |
+| [Traefik dashboard credential rotation and per-worker verification](runbooks/networking/traefik-dashboard-auth-rotation.md) | Credential rotation completed; anonymous and authenticated checks per worker. |
+| [A realm change breaks browser login behind Traefik](runbooks/keycloak/browser-realm-and-issuer-routing.md) | Fresh login confirmed after realm change; no ingress defect established. |
+| [Move monitoring UIs to HTTPS and retire old Service exposure](runbooks/observability/monitoring-route-and-service-retirement.md) | Browser HTTPS access verified; release-managed Service exposure reviewed separately. |
+| [Collector runs but Prometheus shows stale application metrics](runbooks/observability/collector-remote-write-freshness.md) | Collector destination cutover and pilot freshness checks documented. |
+| [Rancher users can sign in but cannot see an ingress workload](runbooks/kubernetes/rancher-project-access-and-audit.md) | Project visibility investigated; audit enablement unverified. |
+| [Verify which PostgreSQL primary a Kubernetes Service reaches](runbooks/database/postgres-primary-service-wiring.md) | Native replication and primary routing documented for independent instances. |
+| [Fluent Bit attaches an obsolete environment label to new logs](runbooks/observability/fluent-bit-stale-enrichment.md) | Stale enrichment reference removed from deployed and managed configuration. |
+
 ## December platform investigations
 
 | Case | Verified outcome or scope |
