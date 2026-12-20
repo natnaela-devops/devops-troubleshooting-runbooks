@@ -40,7 +40,7 @@ This case study summarizes hands-on platform work across RKE2/Rancher, Longhorn,
 - [RKE2 + Longhorn storage design guide](runbooks/kubernetes/rke2-longhorn-storage-design.md)
 - [RKE2 production features and hardening guide](runbooks/kubernetes/rke2-production-features-and-hardening.md)
 - [RKE2 etcd member missing on one control-plane node](runbooks/kubernetes/rke2-etcd-member-missing-on-one-node.md)
-- [Registry secret, image tag, and ImagePullBackOff troubleshooting](runbooks/kubernetes/registry-secret-and-imagepull-troubleshooting.md)
+- [ImagePullBackOff from credentials, image tags or worker registry timeouts](runbooks/kubernetes/registry-secret-and-imagepull-troubleshooting.md)
 - [Redis Cluster MOVED errors behind Kubernetes Services](runbooks/kubernetes/redis-cluster-moved-service-exposure.md)
 - [Audit stale dependency endpoints across namespaces](runbooks/kubernetes/cross-namespace-config-audit.md)
 - [Longhorn PVCs stuck Terminating because of stale admission webhooks](runbooks/kubernetes/longhorn-stale-webhook-pvc-terminating.md)
@@ -48,6 +48,9 @@ This case study summarizes hands-on platform work across RKE2/Rancher, Longhorn,
 - [USSD gateway: Docker ENTRYPOINT overrides ConfigMap values](runbooks/kubernetes/ussd-gateway-env-override-keycloak-timeout.md)
 
 ## Observability
+
+- [Java service missing from trace search](runbooks/observability/java-service-missing-traces.md)
+- [Verify an OpenSearch snapshot by restoring a searchable index](runbooks/observability/opensearch-snapshot-restore-drill.md)
 
 - [OpenSearch: separate application and platform logs](runbooks/observability/opensearch-separate-application-platform-logs.md)
 - [OpenSearch: validate the real event timestamp field](runbooks/observability/opensearch-timestamp-field-validation.md)
