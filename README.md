@@ -33,6 +33,7 @@ This case study summarizes hands-on platform work across RKE2/Rancher, Longhorn,
 
 ## Kubernetes / RKE2
 
+- [Flink CPU requests and RKE2 worker drain readiness](runbooks/kubernetes/flink-cpu-and-worker-drain-readiness.md)
 - [CrashLoopBackOff caused by a missing log file or directory](runbooks/kubernetes/crashloopbackoff-missing-log-file.md)
 - [CrashLoopBackOff from ConfigMap and Secret environment mismatches](runbooks/kubernetes/configmap-secret-env-mismatch-crashloopbackoff.md)
 - [Argo CD / k3d deployment failures with a self-signed Harbor registry](runbooks/kubernetes/argocd-k3d-harbor-self-signed-registry.md)
@@ -49,6 +50,7 @@ This case study summarizes hands-on platform work across RKE2/Rancher, Longhorn,
 
 ## Observability
 
+- [Trace an SMS alert from rule to handset](runbooks/observability/sms-alert-delivery.md)
 - [Java service missing from trace search](runbooks/observability/java-service-missing-traces.md)
 - [Verify an OpenSearch snapshot by restoring a searchable index](runbooks/observability/opensearch-snapshot-restore-drill.md)
 
@@ -61,6 +63,7 @@ This case study summarizes hands-on platform work across RKE2/Rancher, Longhorn,
 
 ## Java / Spring Boot
 
+- [Java integration still fails TLS after a truststore update](runbooks/java/mounted-truststore-rollout.md)
 - [Java runtime version mismatch and unresolved Spring placeholders](runbooks/java/java-version-and-spring-placeholder-errors.md)
 - [Spring Boot Kafka property mismatch and Camel Netty port conflict](runbooks/java/spring-boot-kafka-property-mismatch-camel-port-conflict.md)
 - [Run a Java JAR with an environment file and nohup](runbooks/java/run-jar-with-env-file-and-nohup.md)
@@ -69,18 +72,23 @@ This case study summarizes hands-on platform work across RKE2/Rancher, Longhorn,
 
 ## Identity / Keycloak
 
+- [Keycloak migration passes import but login still needs verification](runbooks/keycloak/realm-migration-login-acceptance.md)
 - [Keycloak startup failure caused by installation-directory ownership](runbooks/keycloak/keycloak-data-directory-permission-startup.md)
 - [Keycloak behind Nginx: redirect loops, wrong scheme, and proxy-header failures](runbooks/keycloak/keycloak-nginx-reverse-proxy-redirect-loop.md)
 - [Run Keycloak reliably with systemd](runbooks/keycloak/keycloak-systemd-service.md)
 
 ## Redis
 
+- [Redis replicas retain a stale primary address after pod restarts](runbooks/redis/replica-stale-primary-after-restart.md)
+- [A fresh login works while an existing session fails](runbooks/redis/stale-session-signature-cache.md)
 - [Redis Cluster + Predixy architecture and readiness model](runbooks/redis/redis-cluster-predixy-architecture.md)
 - [Redis Cluster MOVED responses and proxy authentication](runbooks/redis/redis-cluster-moved-and-proxy-auth.md)
 - [Validate Predixy authentication in an isolated Redis Cluster lab](runbooks/redis/predixy-authentication-validation-lab.md)
 
 ## Databases
 
+- [PostgreSQL restore stops on an unsupported session setting](runbooks/database/restore-newer-pg-dump-older-target.md)
+- [pgBackRest backup authentication and WAL archiving](runbooks/database/pgbackrest-auth-and-wal.md)
 - [RCA: PostgreSQL logical decoding disabled breaks Flink CDC rule broadcasting](runbooks/database/postgresql-flink-cdc-wal-level-rca.md)
 - [Oracle object resolution and view inspection](runbooks/database/oracle-object-resolution-and-view-inspection.md)
 - [Oracle phone-number normalization for lookup troubleshooting](runbooks/database/oracle-phone-number-normalization.md)
@@ -90,12 +98,16 @@ This case study summarizes hands-on platform work across RKE2/Rancher, Longhorn,
 
 ## Docker / Containers
 
+- [Harbor login succeeds but a build script cannot verify a tag](runbooks/docker/harbor-project-rename-tag-check.md)
 - [Build a Java 17 application image on an offline Docker host](runbooks/docker/offline-java17-image-build.md)
 - [Patch a static frontend inside an existing container image](runbooks/docker/patch-static-frontend-inside-image.md)
 - [Harbor push HTTP 500 when object-storage endpoint is wrong](runbooks/docker/harbor-push-http500-object-storage-endpoint.md)
 
 ## Networking / VPN
 
+- [Grafana opens directly but fails inside an application iframe](runbooks/networking/grafana-iframe-csp.md)
+- [SeaweedFS upload succeeds but the browser cannot render the image](runbooks/networking/seaweedfs-browser-image-path.md)
+- [Trace a failing HTTPS route through a DMZ proxy and Traefik](runbooks/networking/traefik-dmz-https-cutover.md)
 - [FortiVPN certificate, routing, and DNS troubleshooting](runbooks/networking/fortivpn-certificate-and-dns-troubleshooting.md)
 - [Repeated SMPP bind timeout: network reachability vs application retry](runbooks/networking/smpp-bind-timeout-network-triage.md)
 - [Nginx 502/504 upstream failures and SELinux connection denials](runbooks/networking/nginx-502-504-selinux-upstream-triage.md)
@@ -111,6 +123,7 @@ This case study summarizes hands-on platform work across RKE2/Rancher, Longhorn,
 
 ## Automation / Data pipelines / Ansible
 
+- [Verify that a deployed Helm release can be reproduced offline](runbooks/automation/helm-offline-handover.md)
 - [Oracle-to-Redis sync worker backpressure and connection exhaustion](runbooks/automation/oracle-redis-sync-backpressure.md)
 - [Ansible YAML ScannerError caused by malformed inline comments](runbooks/automation/ansible-yaml-scanner-error.md)
 - [Legacy NodeSource repository causes npm/Node.js installation failures](runbooks/automation/legacy-nodesource-repository.md)
