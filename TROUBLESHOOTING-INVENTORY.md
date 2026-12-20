@@ -28,6 +28,7 @@ These runbooks were added after the original inventory and are linked here so th
 | CrashLoopBackOff caused by missing application log path/file | Documented | `runbooks/kubernetes/crashloopbackoff-missing-log-file.md` |
 | RKE2 control-plane degradation under CPU/memory/disk-I/O pressure | Documented | `runbooks/kubernetes/rke2-control-plane-resource-io-degradation.md` |
 | One RKE2 control-plane node missing etcd listeners/static-pod runtime | Documented | `runbooks/kubernetes/rke2-etcd-member-missing-on-one-node.md` |
+| Worker registry timeouts and offline RKE2 deployment | Documented | [Node connectivity checks](runbooks/kubernetes/registry-secret-and-imagepull-troubleshooting.md#when-pulls-time-out-on-only-some-rke2-workers) |
 | Registry secret, image tag, or ImagePullBackOff failures | Documented | `runbooks/kubernetes/registry-secret-and-imagepull-troubleshooting.md` |
 | Redis Cluster `MOVED` redirects not reachable through Service design | Documented | `runbooks/kubernetes/redis-cluster-moved-service-exposure.md` |
 | Stale dependency endpoints across ConfigMaps/namespaces | Documented | `runbooks/kubernetes/cross-namespace-config-audit.md` |
@@ -126,6 +127,7 @@ These runbooks were added after the original inventory and are linked here so th
 
 | Case | State | Runbook |
 |---|---|---|
+| Missing Java application traces | Documented investigation | [Trace delivery checks](runbooks/observability/java-service-missing-traces.md) |
 | Application and Kubernetes/platform logs mixed in one OpenSearch dataset | Documented | `runbooks/observability/opensearch-separate-application-platform-logs.md` |
 | Fluent Bit/platform logs appearing in application log views | Documented | Same runbook |
 | Legacy OpenSearch data views backed up and removed | Confirmed | Covered by OpenSearch dataset workflow |
@@ -189,6 +191,7 @@ These are rollout procedures and design notes rather than incident write-ups. Th
 | Redis Cluster and Predixy architecture | `runbooks/redis/redis-cluster-predixy-architecture.md` |
 | RKE2 + Longhorn storage design | `runbooks/kubernetes/rke2-longhorn-storage-design.md` |
 | RKE2 production features and hardening | `runbooks/kubernetes/rke2-production-features-and-hardening.md` |
+| OpenSearch snapshot restore and search verification | [Restore drill](runbooks/observability/opensearch-snapshot-restore-drill.md) |
 
 ## Publication rule
 
