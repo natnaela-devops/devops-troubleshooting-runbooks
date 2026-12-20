@@ -4,6 +4,36 @@ This file tracks troubleshooting patterns that were actually encountered or inve
 
 Sensitive organization names, internal addresses, credentials, certificate material, and environment-specific identifiers are excluded.
 
+## December platform investigations
+
+| Case | Verified outcome or scope |
+| --- | --- |
+| [Keycloak migration passes import but login still needs verification](runbooks/keycloak/realm-migration-login-acceptance.md) | Rehearsed and pilot login verified |
+| [PostgreSQL restore stops on an unsupported session setting](runbooks/database/restore-newer-pg-dump-older-target.md) | Restore verified |
+| [pgBackRest backup authentication and WAL archiving](runbooks/database/pgbackrest-auth-and-wal.md) | Backup completion verified |
+| [Redis replicas retain a stale primary address after pod restarts](runbooks/redis/replica-stale-primary-after-restart.md) | Recovery behavior investigated and reconciliation applied |
+| [A fresh login works while an existing session fails](runbooks/redis/stale-session-signature-cache.md) | Fresh-login path verified |
+| [Flink CPU requests and RKE2 worker drain readiness](runbooks/kubernetes/flink-cpu-and-worker-drain-readiness.md) | Pilot capacity recovered; maintenance assessment only |
+| [Grafana opens directly but fails inside an application iframe](runbooks/networking/grafana-iframe-csp.md) | Browser fix verified |
+| [SeaweedFS upload succeeds but the browser cannot render the image](runbooks/networking/seaweedfs-browser-image-path.md) | Browser image delivery verified |
+| [Trace an SMS alert from rule to handset](runbooks/observability/sms-alert-delivery.md) | Test delivery verified; production routing pending |
+| [Java integration still fails TLS after a truststore update](runbooks/java/mounted-truststore-rollout.md) | Token requests verified |
+| [Trace a failing HTTPS route through a DMZ proxy and Traefik](runbooks/networking/traefik-dmz-https-cutover.md) | Selected routes verified; staged cutover |
+| [Verify that a deployed Helm release can be reproduced offline](runbooks/automation/helm-offline-handover.md) | Release inventory verified; package coverage partial |
+| [Harbor login succeeds but a build script cannot verify a tag](runbooks/docker/harbor-project-rename-tag-check.md) | Build worked with explicit parameters |
+
+### Other work reviewed
+
+| Work | Evidence and disposition |
+| --- | --- |
+| Offline image rollout | The [worker registry runbook](runbooks/kubernetes/registry-secret-and-imagepull-troubleshooting.md) covers restricted egress. The rollout records also checked replacement pod image IDs, eligible worker caches and ready service endpoints. |
+| OpenSearch recovery and Java instrumentation | The [restore drill](runbooks/observability/opensearch-snapshot-restore-drill.md) and [missing-traces investigation](runbooks/observability/java-service-missing-traces.md) cover the verified snapshot restore and workload instrumentation review. |
+| Dashboard log parsing | A 300-record sample exposed two missing severity values and one missing original message. Root cause remained open. See [structured log validation](runbooks/observability/opentelemetry-structured-log-standardization.md). |
+| Rancher project visibility and audit logging | Namespace visibility was investigated and the existing audit setting inspected. A completed audit logging rollout was not established. |
+| Administrative credential rotation | Access was verified after the rotation. Maintenance activity; no outage recorded. |
+| Build and configuration standardization | Java 17 and 21 image build packages included the telemetry agent. Inquiry configuration promotion was verified by an internal name lookup. These were delivery tasks. |
+| Kafka and Redis client security changes | The December application image changes were recommendations. Earlier Kafka and Redis runbooks describe separate work. |
+
 ## Recently documented cases
 
 These runbooks were added after the original inventory and are linked here so the index reflects what is actually published.
