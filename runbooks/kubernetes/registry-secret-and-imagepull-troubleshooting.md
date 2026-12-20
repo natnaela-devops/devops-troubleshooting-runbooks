@@ -59,6 +59,31 @@ docker pull <registry>/<project>/<image>:<tag>
 
 If a locally modified image was retagged, verify the new tag was actually pushed before changing the deployment.
 
+## When pulls time out on only some RKE2 workers
+
+In one rollout a gateway ran on one worker while another reported ImagePullBackOff. The registry answered from a control-plane host and timed out from the affected worker. Offline image distribution allowed the rollout to finish. A running replica can be using a cached image.
+
+1. Identify the assigned worker and the exact registry or mirror named in the failed pull event. Check the affected container's image and pull policy.
+
+   ```bash
+   kubectl -n "$NS" get pod "$POD" -o wide
+   kubectl -n "$NS" get pod "$POD" -o jsonpath='{range .spec.containers[*]}{.name}{" "}{.image}{" "}{.imagePullPolicy}{"\n"}{end}'
+   ```
+
+2. From the affected worker and a known reachable host, run the same unauthenticated probe. Set REGISTRY to the hostname and optional port. Compare DNS results, connection errors and HTTP status.
+
+   ```bash
+   getent ahosts "$REGISTRY"
+   curl --connect-timeout 5 --max-time 10 -sS -o /dev/null -w '%{http_code}\n' "https://$REGISTRY/v2/"
+   ```
+
+   HTTP 200 or 401 establishes that this probe reached a registry endpoint. If both hosts succeed but the runtime still times out, inspect the node's containerd mirror, proxy and service environment. For a denied pull, return to the repository and credential checks above.
+
+3. If worker egress is intentionally restricted, use the approved mirror or distribute a verified image archive for the worker architecture to every eligible worker. With RKE2's default data directory, place the archive under `/var/lib/rancher/rke2/agent/images/` using the import procedure for the installed release. Verify the exact image reference in the node runtime before retrying. A workload using `Always` still needs registry access to resolve the reference.
+4. Watch rollout status and inspect the new pod's placement, Ready condition and image ID. Confirm the application health check succeeds on the recovered replica. Keep healthy replicas available during verification.
+
+[RKE2 image import](https://docs.rke2.io/add-ons/import-images)
+
 ## 6. Roll out the corrected image/secret
 
 ```bash
